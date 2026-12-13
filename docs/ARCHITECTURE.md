@@ -27,7 +27,8 @@ flowchart TB
 
 | Component | Runtime | Role |
 |---|---|---|
-| Unified dashboard | Next.js / React | Citizen, shopkeeper and developer analysis console |
+| Landing page | Next.js / React (`app/page.js`, route `/`) | Product overview with a link into the workspace |
+| Unified dashboard | Next.js / React (`app/shield/page.js`, route `/shield`) | Citizen, shopkeeper and developer analysis console |
 | JavaScript Risk Engine | Next.js API route | URL, message, UPI wording and code-risk findings |
 | Browser Link Guard | Chrome / Edge Manifest V3 extension | Local link checks and high-risk click interruption |
 | Code Guard | Node.js CLI + GitHub Actions | Credential-pattern scanning and CI failure on supported findings |
@@ -42,7 +43,7 @@ Run `npm install`, optionally configure `.env.local`, then execute:
 npm run shield -- up
 ```
 
-The launcher starts the Next.js dashboard and starts the sensor agent only when a sufficiently long `SENSOR_API_TOKEN` is configured. The dashboard's `/api/sensors` route reads the local agent's status and recent alerts.
+The launcher starts the Next.js dashboard and starts the sensor agent only when a sufficiently long `SENSOR_API_TOKEN` is configured. The dashboard's `/api/sensors` route reads the local agent's status and up to 8 recent alerts from `127.0.0.1:SENSOR_PORT`; the Shield workspace polls it every 12 seconds. `/api/health` reports that the dashboard is up.
 
 The Browser Link Guard must be installed once through Chrome/Edge's **Load unpacked** workflow. Code Guard runs locally and in GitHub Actions. These modules are shipped in the same source ZIP and documented in [Product Guide](PRODUCT_GUIDE.md).
 

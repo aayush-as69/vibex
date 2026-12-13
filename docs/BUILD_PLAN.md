@@ -53,6 +53,7 @@ Track 3: Cyber Safety — protecting citizens, shops and factories from scams. T
 - [ ] Security headers, CSP and production hardening
 
 ## Phase 5 — Submission polish
+- [x] Landing page at `/`, with the Shield workspace at `/shield`
 - [ ] End-to-end tests
 - [ ] Accessibility audit
 - [ ] Production deployment

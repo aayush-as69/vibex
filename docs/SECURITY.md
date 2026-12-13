@@ -7,12 +7,12 @@
 - Analysis text is sent only to this application's own Next.js API route; the application does not persist submitted messages or code.
 - Imported text files are read in the browser, and only their text content is sent when the user starts an analysis.
 - Downloadable reports include findings and recommendations but intentionally omit the submitted payload.
-- API responses use `Cache-Control: no-store`; request bodies are rejected above the route's safety limit.
+- `/api/analyze` and `/api/sensors` responses use `Cache-Control: no-store`; `/api/analyze` rejects request bodies over 30,000 bytes with `413`.
 - High-impact security actions are advisory and require user confirmation.
 
 ## Before production
 
-Add authentication where appropriate, rate limiting, structured audit logging with privacy controls, abuse monitoring, secret management, CSP/security headers, dependency scanning and an isolated URL reputation/fetching service if remote content analysis is introduced.
+Add authentication where appropriate, rate limiting, structured audit logging with privacy controls, abuse monitoring, secret management, a Content Security Policy, dependency scanning and an isolated URL reputation/fetching service if remote content analysis is introduced. `next.config.mjs` already sends `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` and a restrictive `Permissions-Policy` on every route.
 
 ## Automatic modules
 

@@ -33,7 +33,7 @@ Paste it as `SENSOR_API_TOKEN` in `.env.local`. Keep `.env.local` private and un
 npm run shield -- up
 ```
 
-The launcher starts the Next.js dashboard and starts the sensor agent too when a valid token is configured. Open http://localhost:3000. The dashboard polls the local sensor agent and shows whether it is connected and whether recent alerts exist.
+The launcher reads `.env` and `.env.local`, starts the Next.js dashboard, and starts the sensor agent too when a token of at least 24 characters is configured. Open http://localhost:3000 for the landing page; the Shield workspace is at http://localhost:3000/shield. The workspace polls the local sensor agent every 12 seconds through `/api/sensors` and shows whether it is connected and whether recent alerts exist.
 
 Stop all local services with Ctrl+C.
 
@@ -52,6 +52,7 @@ npm run shield -- up --prod
 | `npm run shield -- guard` | Runs Code Guard against the repository |
 | `npm run shield -- sensor` | Starts only the sensor agent |
 | `npm run shield -- extension` | Prints browser extension installation steps |
+| `npm run sensor:agent` | Starts the sensor agent directly, without the launcher (it does not read `.env.local`, so set `SENSOR_API_TOKEN` in the shell) |
 | `npm test` | Runs all automated tests |
 | `npm run lint` | Runs ESLint |
 | `npm run build` | Creates the production dashboard build |
@@ -84,11 +85,11 @@ The agent reports abnormalities. It does not operate PLCs, stop machinery or rep
 
 ## Deploying the dashboard
 
-The Next.js dashboard can be deployed to Vercel. The local Factory Sensor Agent is not a Vercel serverless service: keep it on the factory gateway or local edge machine and run the dashboard locally when the sensor status needs to be bridged through the loopback API. A public Vercel dashboard will show the sensor as not configured/offline unless a separate authenticated gateway integration is deliberately deployed.
+The Next.js dashboard can be deployed to Vercel or any other Next.js host; the repository has no `vercel.json`, so the default Next.js build settings apply. The local Factory Sensor Agent is not a Vercel serverless service: keep it on the factory gateway or local edge machine and run the dashboard locally when the sensor status needs to be bridged through the loopback API. A public Vercel dashboard will show the sensor as not configured/offline unless a separate authenticated gateway integration is deliberately deployed.
 
 ## Build a single release archive
 
-GitHub Actions contains a **Package VibeX Shield** workflow. Run it manually from Actions or push a version tag such as `v1.0.0`. It verifies tests, Code Guard, lint and build, then creates one source ZIP containing the dashboard and all protection modules. Version tags also publish a GitHub Release with the ZIP attached.
+GitHub Actions contains a **Package VibeX Shield** workflow ([`.github/workflows/package.yml`](../.github/workflows/package.yml)). It runs on every push to `main`, on version tags such as `v1.0.0`, and manually from Actions. It verifies tests, Code Guard, lint, build and `npm run shield -- doctor`, then creates one source ZIP containing the dashboard and all protection modules and uploads it as a build artifact (kept for 30 days). Version tags also publish a GitHub Release with the ZIP attached.
 
 ## Product boundaries
 
